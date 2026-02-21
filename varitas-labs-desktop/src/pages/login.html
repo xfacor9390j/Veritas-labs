@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varitas Labs - Login</title>
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>📝 Varitas Labs</h1>
+                <p>Secure Code Examination Platform</p>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            <div id="success-message" class="success-message" style="display: none;"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="form">
+                <h2>Login</h2>
+                
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required placeholder="you@university.edu">
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Login</button>
+                
+                <p class="toggle-form">
+                    Don't have an account? <a href="#" id="show-register">Register</a>
+                </p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="form" style="display: none;">
+                <h2>Register</h2>
+                
+                <div class="form-group">
+                    <label for="reg-role">Role</label>
+                    <select id="reg-role" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="professor">Professor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-fullname">Full Name</label>
+                    <input type="text" id="reg-fullname" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required placeholder="you@university.edu">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                    <small>Min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-university">University</label>
+                    <input type="text" id="reg-university" placeholder="e.g., MIT">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-department">Department</label>
+                    <input type="text" id="reg-department" placeholder="e.g., Computer Science">
+                </div>
+
+                <div class="form-group" id="student-id-group" style="display: none;">
+                    <label for="reg-student-id">Student ID</label>
+                    <input type="text" id="reg-student-id" placeholder="e.g., S12345">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register</button>
+                
+                <p class="toggle-form">
+                    Already have an account? <a href="#" id="show-login">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="../scripts/login.js"></script>
+</body>
+</html>

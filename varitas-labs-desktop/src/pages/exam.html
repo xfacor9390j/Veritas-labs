@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varitas Labs - Exam</title>
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <div class="exam-container">
+        <header class="exam-header">
+            <div class="exam-title">
+                <h2 id="exam-title">Loading Exam...</h2>
+                <span id="exam-code" class="exam-code"></span>
+            </div>
+            <div class="exam-timer">
+                <span id="timer">00:00:00</span>
+            </div>
+            <button id="submit-exam-btn" class="btn btn-danger">Submit Exam</button>
+        </header>
+
+        <div class="exam-content">
+            <div class="sidebar">
+                <h3>Files</h3>
+                <div class="file-tree">
+                    <div class="file-item"><span class="folder">📁 src</span></div>
+                    <div class="file-item" data-file="README.md"><span class="file">📄 README.md</span></div>
+                    <div class="file-item" data-file="Main.java"><span class="file">📄 Main.java</span></div>
+                </div>
+                <button id="new-file-btn" class="btn btn-secondary btn-sm">+ New File</button>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-tabs">
+                    <div class="tab active" data-file="README.md">README.md <span class="close-tab">×</span></div>
+                </div>
+                <div id="monaco-editor" style="height: calc(100% - 40px);"></div>
+            </div>
+
+            <!-- <div class="readme-panel">
+                <h3>📋 Question Paper</h3>
+                <div id="readme-content" class="readme-content"><p>Loading...</p></div>
+            </div> -->
+        </div>
+
+        <div class="exam-footer">
+            <span id="status-message">Initializing...</span>
+        </div>
+    </div>
+
+    <script src="../scripts/exam.js"></script>
+</body>
+</html>

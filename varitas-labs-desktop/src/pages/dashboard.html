@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varitas Labs - Dashboard</title>
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1>📝 Varitas Labs</h1>
+            <div class="user-info">
+                <span id="user-name">Loading...</span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Student View -->
+            <div id="student-view" class="view" style="display: none;">
+                <h2>Join Exam</h2>
+                <div class="join-exam-box">
+                    <input type="text" id="exam-code-input" placeholder="Enter Exam Code (e.g., ABC12345)" maxlength="8">
+                    <button id="join-exam-btn" class="btn btn-primary">Join Exam</button>
+                </div>
+                <div id="exam-error" class="error-message" style="display: none;"></div>
+            </div>
+
+            <!-- Professor View -->
+            <div id="professor-view" class="view" style="display: none;">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="my-exams">My Exams</button>
+                    <button class="tab-btn" data-tab="create-exam">Create Exam</button>
+                </div>
+
+                <!-- My Exams Tab -->
+                <div id="my-exams-tab" class="tab-content active">
+                    <h2>My Exams</h2>
+                    <div id="exams-list" class="exams-list">
+                        <p>Loading exams...</p>
+                    </div>
+                </div>
+
+                <!-- Create Exam Tab -->
+                <div id="create-exam-tab" class="tab-content">
+                    <h2>Create New Exam</h2>
+                    <form id="create-exam-form" class="form">
+                        <div class="form-group">
+                            <label for="exam-title">Exam Title</label>
+                            <input type="text" id="exam-title" required placeholder="Spring Boot Midterm">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exam-description">Description</label>
+                            <textarea id="exam-description" rows="3" placeholder="Build a REST API with Spring Boot..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="exam-start">Start Time</label>
+                                <input type="datetime-local" id="exam-start" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exam-end">End Time</label>
+                                <input type="datetime-local" id="exam-end" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="exam-duration">Duration (minutes)</label>
+                                <input type="number" id="exam-duration" required min="1" value="120">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exam-max-students">Max Students</label>
+                                <input type="number" id="exam-max-students" min="1" value="50">
+                            </div>
+                        </div>
+
+                        <!-- NEW: Starter Files Upload -->
+                        <div class="form-group">
+                            <label for="starter-files">📁 Spring Boot Starter Files (Optional)</label>
+                            <div class="file-upload-area" id="file-upload-area">
+                                <input type="file" id="starter-files" multiple webkitdirectory directory style="display:none">
+                                <div class="upload-placeholder">
+                                    <p>📂 Click to select project folder</p>
+                                    <p style="font-size:12px;color:#888">Upload your Spring Boot project folder with all starter files</p>
+                                </div>
+                                <div id="file-list" style="display:none"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Exam</button>
+                    </form>
+
+                    <div id="exam-created" class="success-message" style="display: none;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../scripts/dashboard.js"></script>
+</body>
+</html>

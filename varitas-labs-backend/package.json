@@ -1,0 +1,37 @@
+{
+  "name": "varitas-labs-backend",
+  "version": "1.0.0",
+  "description": "Microservices backend for Varitas Labs - Secure Code Examination Platform",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm run install:gateway && npm run install:auth && npm run install:exam && npm run install:file && npm run install:submission && npm run install:monitoring",
+    "install:gateway": "cd services/api-gateway && npm install",
+    "install:auth": "cd services/auth-service && npm install",
+    "install:exam": "cd services/exam-service && npm install",
+    "install:file": "cd services/file-service && npm install",
+    "install:submission": "cd services/submission-service && npm install",
+    "install:monitoring": "cd services/monitoring-service && npm install",
+    "dev:gateway": "cd services/api-gateway && npm run dev",
+    "dev:auth": "cd services/auth-service && npm run dev",
+    "dev:exam": "cd services/exam-service && npm run dev",
+    "dev:file": "cd services/file-service && npm run dev",
+    "dev:submission": "cd services/submission-service && npm run dev",
+    "dev:monitoring": "cd services/monitoring-service && npm run dev",
+    "build:all": "npm run build:gateway && npm run build:auth && npm run build:exam && npm run build:file && npm run build:submission && npm run build:monitoring",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "microservices",
+    "exam-platform",
+    "education",
+    "typescript",
+    "express"
+  ],
+  "author": "Varitas Labs Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

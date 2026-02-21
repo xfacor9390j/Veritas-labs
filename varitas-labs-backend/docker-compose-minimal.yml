@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: varitas-postgres
+    environment:
+      POSTGRES_USER: varitas_admin
+      POSTGRES_PASSWORD: varitas_secure_2024
+      POSTGRES_DB: varitas_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - varitas-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U varitas_admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: varitas-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - varitas-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB for File Storage Metadata
+  mongodb:
+    image: mongo:7
+    container_name: varitas-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: varitas_admin
+      MONGO_INITDB_ROOT_PASSWORD: varitas_secure_2024
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - varitas-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  mongodb_data:
+
+networks:
+  varitas-network:
+    driver: bridge
